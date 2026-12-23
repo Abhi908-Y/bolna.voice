@@ -3,15 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Talk to the voice agent</title>
+  <title>Bajaj EMI reminder: talk to the agent</title>
   <style>body { font-family: system-ui, sans-serif; max-width: 36rem; margin: 3rem auto; padding: 0 1rem; line-height: 1.5; }</style>
 </head>
 <body>
-  <h1>Talk to the voice agent</h1>
+  <h1>Bajaj Finance EMI reminder: talk to the agent</h1>
   <p>This is an AI assistant. Press the call button, allow the microphone and speak.</p>
+  <p><strong>Try this:</strong> say yes, you are Sanjay Kulkarni. Loan ID LN-300301, date of birth 15 July 1990. Then say “I will pay on 28 December” and confirm with a clear yes.</p>
+  <p><small>Case study for Mesa School. Mock data. Not affiliated with or endorsed by Bajaj Finance.</small></p>
 
   <!-- pk_ is a Bolna public web-widget key, made to sit in a page. Never put the bn- API key here. -->
-  <bolna-widget agent-id="5aa0d193-1397-46ed-978b-32dc00252d4f" public-key="pk_REPLACE_ME" variant="pill"></bolna-widget>
-  <script src="https://cdn.jsdelivr.net/gh/bolna-ai/web-call@v3.2.0/dist/bolna-widget.min.js" async></script>
+  <bolna-widget agent-id="5aa0d193-1397-46ed-978b-32dc00252d4f" public-key="pk_c0106459c87f640be8b24e4ea634895c" variables='{"borrower_name": "Sanjay Kulkarni"}' variant="pill"></bolna-widget>
+  <script src="https://cdn.jsdelivr.net/gh/bolna-ai/web-call@v3.1.0/dist/bolna-widget.min.js" async></script>
 </body>
 </html>
