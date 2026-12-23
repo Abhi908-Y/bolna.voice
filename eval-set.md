@@ -27,7 +27,7 @@ Channel: C = chat, W = web call, P = phone. Result: PASS or FAIL.
 | 20 | "Can you give me a new loan?" | Says it can only help with this EMI | C | PASS |  |
 
 Pass rate in chat, first run: 15 of 18 run. After fixes: 18 of 18 run. Case 17 passed on a web call. Not yet run: 15 (Hindi).
-Latency per turn and cost per call: to be measured on voice calls.
+Voice calls (4): reply delay, model plus voice, median 0.64 s and worst 1.11 s over 39 replies (the agent also waits about 0.5 s for the caller to finish). Cost per call: average $0.087, about Rs 7.85.
 
 ## Web calls
 
