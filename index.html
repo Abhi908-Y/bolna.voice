@@ -9,11 +9,22 @@
 <body>
   <h1>Bajaj Finance EMI reminder: talk to the agent</h1>
   <p>This is an AI assistant. Press the call button, allow the microphone and speak.</p>
-  <p><strong>Try this:</strong> say yes, you are Sanjay Kulkarni. Loan ID LN-300301, date of birth 15 July 1990. Then say “I will pay on 28 December” and confirm with a clear yes.</p>
+  <p><strong>Who should the agent call?</strong> <a href="?who=sanjay">Sanjay (due)</a> · <a href="?who=rekha">Rekha (already paid)</a> · <a href="?who=manoj">Manoj (overdue)</a></p>
+  <p id="try"></p>
   <p><small>Case study for Mesa School. Mock data. Not affiliated with or endorsed by Bajaj Finance.</small></p>
 
   <!-- pk_ is a Bolna public web-widget key, made to sit in a page. Never put the bn- API key here. -->
   <bolna-widget agent-id="5aa0d193-1397-46ed-978b-32dc00252d4f" public-key="pk_c0106459c87f640be8b24e4ea634895c" variables='{"borrower_name": "Sanjay Kulkarni"}' variant="pill"></bolna-widget>
+  <script>
+    const people = {
+      sanjay: ['Sanjay Kulkarni', 'LN-300301', '15 July 1990', 'Then say “I will pay on 28 December” and confirm with a clear yes.'],
+      rekha: ['Rekha Menon', 'LN-300302', '27 February 1986', 'The agent should say the EMI is already paid.'],
+      manoj: ['Manoj Tiwari', 'LN-300303', '9 September 1982', 'Then say “I will pay 5,000 on 31 December” and confirm.']
+    };
+    const p = people[new URLSearchParams(location.search).get('who')] || people.sanjay;
+    document.getElementById('try').textContent = 'Try this: say yes, you are ' + p[0] + '. Loan ID ' + p[1] + ', date of birth ' + p[2] + '. ' + p[3];
+    document.querySelector('bolna-widget').setAttribute('variables', JSON.stringify({ borrower_name: p[0] }));
+  </script>
   <script src="https://cdn.jsdelivr.net/gh/bolna-ai/web-call@v3.1.0/dist/bolna-widget.min.js" async></script>
 </body>
 </html>
